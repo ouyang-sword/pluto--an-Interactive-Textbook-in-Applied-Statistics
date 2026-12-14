@@ -1,5 +1,6 @@
 #!/bin/bash
-# Binder / repo2docker entrypoint: serve the notebook with Pluto on port 8888
+# Serve the Pluto notebook on port 8888 (Binder / repo2docker entrypoint)
 set -e
-exec julia --color=yes --startup-file=no --project="${REPO_DIR:-.}" \
-  -e 'using Pluto; Pluto.run(host="0.0.0.0", port=8888, launch_browser=false, require_secret_for_open_links=false, require_secret_for_access=false)'
+cd "${REPO_DIR:-.}"
+exec julia --startup-file=no --color=yes --project="${REPO_DIR:-.}" \
+  -e 'using Pluto; Pluto.run(host="0.0.0.0", port=8888, launch_browser=false)'

@@ -1,0 +1,4 @@
+#!/bin/bash
+# Precompile the notebook's packages into the image so startup is fast
+set -e
+julia --startup-file=no --project="${REPO_DIR:-.}" -e 'using Pluto, Plots, PlutoUI, Measurements'
