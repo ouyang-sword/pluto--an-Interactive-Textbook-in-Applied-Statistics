@@ -1,0 +1,5 @@
+#!/bin/bash
+# Launch Pluto directly as the notebook server (used by mybinder.org)
+set -e
+cd "${HOME}"
+exec julia --project="${HOME}" -e 'using Pluto; Pluto.run(host="0.0.0.0", port=8888, launch_browser=false)'
