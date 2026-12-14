@@ -1,21 +1,21 @@
 # An Interactive Textbook in Applied Statistics
 
-**Pluto.jl 交互式教材 · Part 1 — Chapter 1: 实验数据、误差分析与可视化**
+**Interactive textbook built with Pluto.jl · Part 1 — Chapter 1: Experimental Data, Error Analysis and Visualization**
 
-本仓库是一个用 [Julia](https://julialang.org/) + [Pluto.jl](https://plutojl.org/) 编写的交互式统计教材。
-笔记本里的滑块可以直接改变物理量，图形和结论实时重算，读者不需要读代码。
+This repository contains an interactive statistics textbook written in [Julia](https://julialang.org/) and [Pluto.jl](https://plutojl.org/).
+The sliders inside the notebook change physical quantities directly, and the plots and conclusions are recomputed in real time — readers do not need to read any code.
 
-## 打开方式
+## How to open it
 
-### 1. 浏览器直接运行（零安装）
+### 1. Run in the browser (no installation)
 
-点击下面的 Binder 链接，等待环境构建完成后打开 `part1.jl`：
+Click the Binder link below, wait for the environment to build, then open `part1.jl`:
 
 https://mybinder.org/v2/gh/ouyang-sword/pluto--an-Interactive-Textbook-in-Applied-Statistics/HEAD?urlpath=pluto
 
-> 首次构建需要安装 Julia 包，约 3–8 分钟；同一个 Binder 会话内后续打开很快。
+> The first build has to install the Julia packages and takes about 3–8 minutes; reopening inside the same Binder session is fast.
 
-### 2. 本机 Pluto 打开（推荐）
+### 2. Open with Pluto on your own machine (recommended)
 
 ```julia
 using Pkg
@@ -24,13 +24,13 @@ using Pluto
 Pluto.run()
 ```
 
-在 Pluto 主页的 **Open a notebook** 输入框里粘贴：
+Paste this into the **Open a notebook** box on the Pluto home page:
 
 ```
 https://raw.githubusercontent.com/ouyang-sword/pluto--an-Interactive-Textbook-in-Applied-Statistics/main/part1.jl
 ```
 
-### 3. 克隆到本地运行
+### 3. Clone and run locally
 
 ```bash
 git clone https://github.com/ouyang-sword/pluto--an-Interactive-Textbook-in-Applied-Statistics.git
@@ -38,25 +38,25 @@ cd pluto--an-Interactive-Textbook-in-Applied-Statistics
 julia --project=. -e 'using Pluto; Pluto.run()'
 ```
 
-`Project.toml` 已声明依赖，Pluto 打开笔记本时会自动安装 `Plots`、`PlutoUI`、`Measurements`。
+`Project.toml` declares the dependencies, so Pluto installs `Plots`, `PlutoUI` and `Measurements` automatically when the notebook is opened.
 
-## 文件说明
+## Files
 
-| 文件 | 内容 |
+| File | Contents |
 |---|---|
-| `part1.jl` | Pluto 笔记本本体（第 1 章） |
-| `Project.toml` | 依赖包声明，保证他人打开时环境一致 |
-| `index.html` | 项目主页（GitHub Pages 发布用） |
-| `binder/start` | Binder 启动脚本，用 Pluto 作为服务器 |
+| `part1.jl` | The Pluto notebook itself (Chapter 1) |
+| `Project.toml` | Dependency declarations, so everyone gets the same environment |
+| `index.html` | Project landing page (published with GitHub Pages) |
+| `binder/start` | Binder start script, serving the notebook with Pluto |
 
-## 本章内容
+## Chapter contents
 
-- 物理实验数据的类型：分类 / 数值、离散 / 连续
-- 测量值与不确定度的标准表示，误差来源与分类
-- 误差传递的基本规则与偏导数方法
-- 单摆实验案例：摆长与周期测量如何影响重力加速度 g 的估计
-- 交互式可视化：拖动滑块观察误差带的实时变化
+- Types of data in physics experiments: categorical / numerical, discrete / continuous
+- Standard notation for measured values and uncertainties; sources and classification of errors
+- Basic rules of error propagation and the partial-derivative method
+- Simple-pendulum case study: how length and period measurements affect the estimate of g
+- Interactive visualization: drag the sliders and watch the error bands change in real time
 
-## 许可
+## License
 
-教材内容用于教学目的。如需引用或改编，请注明来源。
+The textbook content is intended for teaching purposes. If you cite or adapt it, please credit the source.

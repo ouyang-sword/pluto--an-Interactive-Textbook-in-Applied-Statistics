@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Applied Statistics · Interactive Textbook — Part 1</title>
+<meta name="description" content="An interactive statistics textbook written in Julia and Pluto.jl. Chapter 1: experimental data, error analysis and visualization, with a simple-pendulum case study.">
 <style>
   :root{
     --ink:#12181f; --muted:#5b6672; --line:#e2e8f0;
@@ -13,7 +14,7 @@
   *{box-sizing:border-box}
   body{
     margin:0; background:var(--bg); color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC",Roboto,Helvetica,Arial,sans-serif;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     line-height:1.65; -webkit-font-smoothing:antialiased;
   }
   .wrap{max-width:860px;margin:0 auto;padding:56px 24px 80px}
@@ -73,67 +74,68 @@
 
   <div class="kicker">Pluto.jl notebook</div>
   <h1>An Interactive Textbook in Applied Statistics
-    <span>第 1 章　绪论：实验数据、误差分析与可视化 —— 单摆实验中的误差传递</span>
+    <span>Chapter 1 — Introduction: Experimental Data, Error Analysis and Visualization</span>
   </h1>
   <div class="rule"></div>
 
   <p class="lead">
-    这是一个用 Julia + Pluto.jl 编写的交互式统计教材。页面里的滑块可以实时改变物理量，
-    图形与结论会立即重算——不需要你读代码，只需要拖动控件观察规律。
+    This is an interactive statistics textbook built with Julia and Pluto.jl. The sliders on the page
+    change physical quantities in real time, and the plots and conclusions are recomputed instantly —
+    you do not need to read the code, just move the controls and watch the patterns.
   </p>
 
   <div class="btns">
     <a class="btn primary" id="binder"
        href="https://mybinder.org/v2/gh/ouyang-sword/pluto--an-Interactive-Textbook-in-Applied-Statistics/HEAD?urlpath=pluto"
-       target="_blank" rel="noopener">在浏览器中直接运行（Binder）</a>
-    <button class="btn ghost" id="copyraw">复制笔记本链接</button>
+       target="_blank" rel="noopener">Run in your browser (Binder)</a>
+    <button class="btn ghost" id="copyraw">Copy notebook link</button>
     <a class="btn ghost" href="https://github.com/ouyang-sword/pluto--an-Interactive-Textbook-in-Applied-Statistics"
-       target="_blank" rel="noopener">GitHub 仓库</a>
+       target="_blank" rel="noopener">GitHub repository</a>
   </div>
-  <p class="note">Binder 首次启动需要现装 Julia 包，约 3–8 分钟；之后会快很多。</p>
+  <p class="note">Binder builds the Julia environment on first launch, which takes roughly 3–8 minutes. After that it is much faster.</p>
 
-  <h2>三种打开方式</h2>
+  <h2>Three ways to open it</h2>
 
   <div class="card">
-    <h3>方式一：零安装，浏览器直接跑 <span class="tag slow">首次较慢</span></h3>
-    <p>点上面的蓝色按钮，等待 Binder 构建环境，进入后打开 <code>part1.jl</code> 即可拖动滑块。</p>
+    <h3>Option 1 — No installation, run in the browser <span class="tag slow">Slow first time</span></h3>
+    <p>Click the blue button above and wait for Binder to build the environment, then open <code>part1.jl</code> and drag the sliders.</p>
   </div>
 
   <div class="card">
-    <h3>方式二：本机 Pluto 打开（推荐，最快） <span class="tag ok">稳定</span></h3>
+    <h3>Option 2 — Open with Pluto on your own machine (recommended, fastest) <span class="tag ok">Reliable</span></h3>
     <ol>
-      <li>安装 Julia 后，在 Julia 里执行一次：<code>using Pkg; Pkg.add("Pluto")</code></li>
-      <li>启动：<code>using Pluto; Pluto.run()</code>，浏览器会自动打开 Pluto 主页</li>
-      <li>在 <b>Open a notebook</b> 输入框里粘贴下面这条链接，回车</li>
+      <li>Install Julia, then run once: <code>using Pkg; Pkg.add("Pluto")</code></li>
+      <li>Start it: <code>using Pluto; Pluto.run()</code> — the Pluto home page opens in your browser</li>
+      <li>Paste the link below into the <b>Open a notebook</b> box and press Enter</li>
     </ol>
     <pre><code id="rawurl">https://raw.githubusercontent.com/ouyang-sword/pluto--an-Interactive-Textbook-in-Applied-Statistics/main/part1.jl</code></pre>
   </div>
 
   <div class="card">
-    <h3>方式三：克隆仓库本地运行</h3>
-    <p>适合要改代码、加章节的场景：</p>
+    <h3>Option 3 — Clone the repository and run locally</h3>
+    <p>Best if you want to edit the code or add chapters:</p>
     <pre><code>git clone https://github.com/ouyang-sword/pluto--an-Interactive-Textbook-in-Applied-Statistics.git
 cd pluto--an-Interactive-Textbook-in-Applied-Statistics
 julia --project=. -e 'using Pluto; Pluto.run()'</code></pre>
-    <p>仓库里的 <code>Project.toml</code> 已锁定依赖包，Pluto 会自动装好 <code>Plots</code>、<code>PlutoUI</code>、<code>Measurements</code>。</p>
+    <p>The <code>Project.toml</code> in the repository pins the dependencies, so Pluto installs <code>Plots</code>, <code>PlutoUI</code> and <code>Measurements</code> for you.</p>
   </div>
 
-  <h2>本章内容</h2>
+  <h2>What this chapter covers</h2>
   <div class="card">
-    <p>· 物理实验数据的类型：分类数据与数值数据、离散与连续<br>
-       · 测量值与不确定度的标准表示、误差来源与分类<br>
-       · 误差传递的基本规则与偏导数方法<br>
-       · 单摆实验案例：摆长、周期测量如何影响 g 的估计<br>
-       · 交互式可视化：滑块调节参数，实时观察误差带的变化</p>
+    <p>· Types of data in physics experiments: categorical vs. numerical, discrete vs. continuous<br>
+       · Standard notation for measured values and uncertainties; sources and classification of errors<br>
+       · Basic rules of error propagation and the partial-derivative method<br>
+       · Simple-pendulum case study: how length and period measurements affect the estimate of g<br>
+       · Interactive visualization: adjust parameters with sliders and watch the error bands change in real time</p>
   </div>
 
   <footer>
-    <span>Jian Ouyang · 白俄罗斯国立大学 物理系</span>
+    <span>Jian Ouyang · Department of Physics, Belarusian State University</span>
     <span>Julia + Pluto.jl</span>
   </footer>
 </div>
 
-<div class="toast" id="toast">链接已复制</div>
+<div class="toast" id="toast">Link copied</div>
 
 <script>
   const raw = "https://raw.githubusercontent.com/ouyang-sword/pluto--an-Interactive-Textbook-in-Applied-Statistics/main/part1.jl";
@@ -146,12 +148,12 @@ julia --project=. -e 'using Pluto; Pluto.run()'</code></pre>
   document.getElementById("copyraw").addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(raw);
-      flash("笔记本链接已复制");
+      flash("Notebook link copied");
     } catch (e) {
       const ta = document.createElement("textarea");
       ta.value = raw; document.body.appendChild(ta); ta.select();
       document.execCommand("copy"); ta.remove();
-      flash("笔记本链接已复制");
+      flash("Notebook link copied");
     }
   });
 </script>
