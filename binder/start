@@ -1,8 +1,0 @@
-#!/bin/bash
-# Binder entrypoint: serve the textbook with Pluto on port 8888
-set -e
-export JULIA_PROJECT="${REPO_DIR:-.}"
-cd "${REPO_DIR:-.}"
-julia --project="${JULIA_PROJECT}" -e 'using Pkg; Pkg.instantiate()'
-exec julia --color=yes --startup-file=no --project="${JULIA_PROJECT}" \
-  -e 'using Pluto; Pluto.run(host="0.0.0.0", port=8888, launch_browser=false, require_secret_for_open_links=false, require_secret_for_access=false)'
